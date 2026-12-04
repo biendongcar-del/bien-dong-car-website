@@ -10,11 +10,18 @@ const L=dict[lang], root=document.getElementById('bdc-international-booking'); i
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
 const places={'TP.HCM':['Ho Chi Minh City','胡志明市','호치민'],'Sài Gòn':['Ho Chi Minh City','胡志明市','호치민'],'Vũng Tàu':['Vung Tau','头顿','붕따우'],'Hồ Tràm':['Ho Tram','胡 tram（Hồ Tràm）','호짬'],'Mũi Né':['Mui Ne','美奈','무이네'],'Phan Thiết':['Phan Thiet','潘切','판티엣'],'Đà Lạt':['Da Lat','大叻','달랏'],'Nha Trang':['Nha Trang','芽庄','나트랑'],'Cần Thơ':['Can Tho','芹苴','껀터'],'Hà Nội':['Hanoi','河内','하노이'],'Đà Nẵng':['Da Nang','岘港','다낭'],'Huế':['Hue','顺化','후에'],'Phú Quốc':['Phu Quoc','富国岛','푸꾸옥']};
+places['(trung tâm)']=['(city centre)','（市中心）','(시내 중심)'];
+places['Hồ Tràm']=['Ho Tram','胡庄（Hồ Tràm）','호짬'];
+const catalogText={
+ en:{title:'Intercity route catalogue',search:'Enter a route code or place name',count:(n,total)=>n+' of '+total+' routes'},
+ zh:{title:'城际包车路线目录',search:'输入路线编号或地名',count:(n,total)=>'显示 '+n+' / '+total+' 条路线'},
+ ko:{title:'도시 간 차량 노선 목록',search:'노선 코드 또는 지명 입력',count:(n,total)=>'전체 '+total+'개 노선 중 '+n+'개 표시'}
+}[lang];
 const loc=s=>Object.entries(places).reduce((t,[k,v])=>t.split(k).join(v[['en','zh','ko'].indexOf(lang)]),String(s));
 const cars={en:['7-seat car','Kia Sedona','Kia Carnival','16-seat van','9-seat Limousine','12-seat Limousine','4-seat car','29-seat bus','45-seat coach'],zh:['7座车','Kia Sedona','Kia Carnival','16座车','9座 Limousine','12座 Limousine','4座车','29座巴士','45座巴士'],ko:['7인승','Kia Sedona','Kia Carnival','16인승','9인승 리무진','12인승 리무진','4인승','29인승 버스','45인승 버스']}[lang];
 const canonical=['Xe 7 chỗ','Kia Sedona','Kia Carnival','Xe 16 chỗ','Limousine 9 chỗ','Limousine 12 chỗ','Xe 4 chỗ','Xe 29 chỗ','Xe 45 chỗ'];
 const money=n=>n==null||!Number.isFinite(n)?L[13]:Math.round(n).toLocaleString('vi-VN')+' VND';
-root.innerHTML='<div class="wrap"><div class="section-head"><h2>'+L[0]+'</h2><p>'+L[23]+'</p></div><form class="bdci-form"><div class="bdci-grid"><label>'+L[25]+'<select id="bdci-mode"><option value="route">'+L[1]+'</option><option value="city">'+L[2]+'</option><option value="hour">'+L[3]+'</option><option value="km">'+L[4]+'</option></select></label><label id="bdci-search-label">'+L[5]+'<input id="bdci-search" placeholder="'+L[30]+'"></label><label id="bdci-route-label">'+L[6]+'<select id="bdci-route"></select></label><label>'+L[7]+'<select id="bdci-car">'+cars.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'</select></label><label id="bdci-fare-label">'+L[1]+'<select id="bdci-fare"><option value="one">'+L[8]+'</option><option value="round">'+L[9]+'</option><option value="tour">'+L[28]+'</option></select></label><label id="bdci-hours-label">'+L[10]+'<input id="bdci-hours" type="number" min="0.5" step="0.5" value="3"></label><label id="bdci-cityhours-label">'+L[10]+'<select id="bdci-cityhours"><option>8</option><option>10</option></select></label><label id="bdci-km-label">'+L[11]+'<input id="bdci-km" type="number" min="0" step="0.1"></label></div><div id="bdci-prices" class="bdci-prices"></div><div class="bdci-total"><small>'+L[12]+'</small><strong id="bdci-total">'+L[13]+'</strong><p>'+L[31]+'</p></div><div class="bdci-grid">'+[[14,'pickup','text'],[15,'destination','text'],[16,'date','date'],[17,'time','time'],[18,'pax','number'],[19,'name','text'],[20,'phone','tel']].map(([i,id,type])=>'<label>'+L[i]+'<input id="bdci-'+id+'" type="'+type+'" '+(['pickup','destination','date','time','pax','name','phone'].includes(id)?'required':'')+(id==='pax'?' min="1" max="100"':'')+'></label>').join('')+'</div><button type="button" class="btn" id="bdci-map">'+L[26]+'</button><p>'+L[27]+'</p><label>'+L[21]+'<textarea id="bdci-note" rows="3"></textarea></label><button class="btn" type="submit">'+L[22]+'</button><p id="bdci-status" role="status"></p></form></div>';
+root.innerHTML='<div class="wrap"><div class="section-head"><h2>'+L[0]+'</h2><p>'+L[23]+'</p></div><form class="bdci-form"><div class="bdci-grid"><label>'+L[25]+'<select id="bdci-mode"><option value="route">'+L[1]+'</option><option value="city">'+L[2]+'</option><option value="hour">'+L[3]+'</option><option value="km">'+L[4]+'</option></select></label><label id="bdci-search-label">'+L[5]+'<input id="bdci-search" placeholder="'+catalogText.search+'"><span id="bdci-count" role="status"></span></label><label id="bdci-route-label">'+L[6]+'<select id="bdci-route"></select></label><label>'+L[7]+'<select id="bdci-car">'+cars.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('')+'</select></label><label id="bdci-fare-label">'+L[1]+'<select id="bdci-fare"><option value="one">'+L[8]+'</option><option value="round">'+L[9]+'</option><option value="tour">'+L[28]+'</option></select></label><label id="bdci-hours-label">'+L[10]+'<input id="bdci-hours" type="number" min="0.5" step="0.5" value="3"></label><label id="bdci-cityhours-label">'+L[10]+'<select id="bdci-cityhours"><option>8</option><option>10</option></select></label><label id="bdci-km-label">'+L[11]+'<input id="bdci-km" type="number" min="0" step="0.1"></label></div><div id="bdci-prices" class="bdci-prices"></div><div class="bdci-total"><small>'+L[12]+'</small><strong id="bdci-total">'+L[13]+'</strong><p>'+L[31]+'</p></div><div class="bdci-grid">'+[[14,'pickup','text'],[15,'destination','text'],[16,'date','date'],[17,'time','time'],[18,'pax','number'],[19,'name','text'],[20,'phone','tel']].map(([i,id,type])=>'<label>'+L[i]+'<input id="bdci-'+id+'" type="'+type+'" '+(['pickup','destination','date','time','pax','name','phone'].includes(id)?'required':'')+(id==='pax'?' min="1" max="100"':'')+'></label>').join('')+'</div><button type="button" class="btn" id="bdci-map">'+L[26]+'</button><p>'+L[27]+'</p><label>'+L[21]+'<textarea id="bdci-note" rows="3"></textarea></label><button class="btn" type="submit">'+L[22]+'</button><p id="bdci-status" role="status"></p></form></div>';
 const $=id=>document.getElementById('bdci-'+id), val=id=>$(id).value;
 let data=null,city=[],hourly=null;
 function getAmount(i){
@@ -28,7 +35,25 @@ function getAmount(i){
  for(let j=0;j<a.length-1;j++){const lo=a[j],hi=a[j+1];if(k>=lo.km&&k<=hi.km)return lo.prices[i]+(hi.prices[i]-lo.prices[i])*(k-lo.km)/(hi.km-lo.km);}
  return null;
 }
-function options(){const mode=val('mode'),old=val('route'),q=norm(val('search'));const list=mode==='city'?city:(data?.routes||[]);$('route').replaceChildren(new Option('— '+L[6]+' —',''));list.filter(r=>norm(r.name+' '+loc(r.name)).includes(q)).forEach(r=>$('route').add(new Option(loc(r.name)+(r.km?' · '+r.km+' km':''),r.name)));if([...$('route').options].some(o=>o.value===old))$('route').value=old;}
+function options(){
+ const mode=val('mode'),old=val('route'),q=norm(val('search').trim());
+ const list=mode==='city'?city:(data?.routes||[]);
+ const matches=list.filter(r=>norm([r.code,r.name,loc(r.name)].join(' ')).includes(q));
+ const fragment=document.createDocumentFragment();
+ fragment.append(new Option('— '+L[6]+' —',''));
+ for(const r of matches){
+   const label=(r.code?r.code+' · ':'')+loc(r.name)+(r.km?' · '+r.km+' km':'');
+   fragment.append(new Option(label,r.name));
+ }
+ $('route').replaceChildren(fragment);
+ if(matches.some(r=>r.name===old))$('route').value=old;
+ const count=$('count');
+ count.hidden=mode!=='route'||!data;
+ if(!count.hidden){
+   const fmt=new Intl.NumberFormat(lang);
+   count.textContent=catalogText.title+' · '+catalogText.count(fmt.format(matches.length),fmt.format(list.length));
+ }
+}
 function render(){const m=val('mode');for(const [id,show] of [['search',m==='route'||m==='city'],['route',m==='route'||m==='city'],['fare',m==='route'],['hours',m==='hour'],['cityhours',m==='city'],['km',m==='hour'||m==='km']])$(id+'-label').hidden=!show;
  $('total').textContent=money(getAmount(Number(val('car'))));$('prices').innerHTML='<table><thead><tr><th>'+L[7]+'</th><th>'+L[12]+'</th></tr></thead><tbody>'+cars.map((c,i)=>'<tr><td>'+esc(c)+'</td><td>'+esc(money(getAmount(i)))+'</td></tr>').join('')+'</tbody></table>';}
 $('mode').addEventListener('change',()=>{$('search').value='';options();render();});$('search').addEventListener('input',()=>{options();render();});root.addEventListener('input',render);root.addEventListener('change',render);
