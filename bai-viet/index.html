@@ -105,6 +105,27 @@
       let all = staticArticles.slice();
       const params = new URLSearchParams(location.search);
       const articleId = params.get("id");
+      const uiLang = ["vi","en","zh","ko"].includes(params.get("lang")) ? params.get("lang") : "vi";
+      const labels = {
+        vi:["Cẩm nang thuê xe","Kinh nghiệm thuê xe riêng, lựa chọn loại xe và chuẩn bị hành trình.","Tìm bài viết...","Tất cả ngôn ngữ","Đọc bài viết","Về trang chủ","Không tìm thấy bài viết phù hợp.","Bài viết","Cần tư vấn hành trình?","Liên hệ để được tư vấn loại xe và lịch trình phù hợp.","Đang tải bài viết..."],
+        en:["Private car travel guides","Car hire advice, vehicle options and trip planning.","Search articles...","All languages","Read article","Back to homepage","No matching published articles.","Articles","Need help planning your trip?","Contact us for vehicle and itinerary advice.","Loading articles..."],
+        zh:["越南包车旅行指南","私人包车、车型选择及行程规划实用指南。","搜索文章…","所有语言","阅读文章","返回首页","暂无符合条件的已发布文章。","篇文章","需要行程咨询？","联系我们，获取车型与行程建议。","正在加载文章…"],
+        ko:["베트남 차량 여행 가이드","전용 차량 예약, 차량 선택 및 여행 일정 안내.","게시글 검색…","모든 언어","글 읽기","홈으로 돌아가기","조건에 맞는 공개 게시글이 없습니다.","개 게시글","여행 일정 상담이 필요하신가요?","차량 및 일정 상담을 문의하세요.","게시글 불러오는 중…"]
+      };
+      const L=labels[uiLang];
+      const home=uiLang==="vi"?"../":"../"+uiLang+"/";
+      document.documentElement.lang=uiLang==="zh"?"zh-CN":uiLang;
+      document.title=L[0]+" | BIEN DONG CAR TRAVEL";
+      document.querySelector(".hero h1").textContent=L[0]+" · BIEN DONG CAR TRAVEL";
+      document.querySelector(".intro").textContent=L[1];
+      document.querySelector(".eyebrow").textContent=L[0];
+      search.placeholder=L[2]; search.setAttribute("aria-label",L[2]);
+      language.options[0].textContent=L[3]; language.value=uiLang;
+      document.querySelector(".crumb").textContent="← "+L[5]; document.querySelector(".crumb").href=home;
+      document.querySelector(".brand").href=home;
+      document.querySelector(".contact h2").textContent=L[8]; document.querySelector(".contact p").textContent=L[9];
+      if(uiLang!=="vi"){ document.querySelector(".top").textContent="BIEN DONG CAR TRAVEL · 0377 522 800"; document.querySelectorAll(".call").forEach(x=>x.textContent="☎ 0377 522 800"); document.querySelector(".contact .read").textContent="Zalo"; document.querySelector("footer").lastChild.textContent=" BIEN DONG CAR TRAVEL"; }
+      status.textContent=L[10];
       const langName = {vi:"Tiếng Việt",en:"English",zh:"中文",ko:"한국어",ko:"한국어"};
       const make = (tag, cls, value) => {
         const el = document.createElement(tag);
@@ -157,23 +178,21 @@
         });
         box.replaceChildren();
         if (!items.length) {
-          const empty = make("div", "empty", all.length
-            ? "Không tìm thấy bài viết phù hợp. Anh/chị thử từ khóa hoặc ngôn ngữ khác."
-            : "Bài viết đang được cập nhật. BIỂN ĐÔNG CAR TRAVEL sẽ sớm bổ sung nội dung hữu ích.");
+          const empty = make("div", "empty", L[6]);
           empty.style.gridColumn = "1 / -1";
           box.append(empty);
-          status.textContent = all.length ? "Không có kết quả phù hợp." : "Hiện chưa có bài viết được xuất bản.";
+          status.textContent = L[6];
           return;
         }
-        status.textContent = "Có " + items.length + " bài viết.";
+        status.textContent = items.length + " " + L[7];
         items.forEach(x => {
           const card = make("article", "article");
           const meta = make("div", "meta", langName[x.lang || "vi"] || "Bài viết");
           const h = make("h2", "", x.title || "Bài viết BIỂN ĐÔNG CAR TRAVEL");
           const p = make("p", "", x.meta || x.description || "");
-          const a = make("a", "read", "Đọc bài viết →");
-          a.href = x.href || ("?id=" + encodeURIComponent(x.id));
-          a.setAttribute("aria-label", "Đọc bài viết " + (x.title || ""));
+          const a = make("a", "read", L[4]+" →");
+          a.href = x.href || ("?lang="+encodeURIComponent(uiLang)+"&id=" + encodeURIComponent(x.id));
+          a.setAttribute("aria-label", L[4]+" " + (x.title || ""));
           card.append(meta, h, p, a);
           box.append(card);
         });
@@ -181,6 +200,7 @@
       search.addEventListener("input", render);
       language.addEventListener("change", render);
       document.getElementById("year").textContent = new Date().getFullYear();
+      render();
       getDocs(query(collection(db, "articles"), where("status", "==", "published")))
         .then(snapshot => {
           all = staticArticles.concat(snapshot.docs.map(d => ({id:d.id, ...d.data()})));
@@ -208,7 +228,7 @@
           console.error("Firestore articles read failed:", error);
           all = staticArticles.slice();
           render();
-          status.textContent = "Đang hiển thị cẩm nang tĩnh; bài viết mới từ hệ thống quản trị sẽ tải khi Firestore cho phép đọc.";
+          if(uiLang==="vi") status.textContent += " · Cẩm nang tĩnh (Firestore chưa tải được).";
         });
     })();
   </script>
