@@ -184,9 +184,78 @@
 
 
 </style>
- <script type="application/ld+json">
- {"@context":"https://schema.org","@type":"TransportationService","name":"Biển Đông Car Travel","url":"https://biendongcar-del.github.io/bien-dong-car-website/","telephone":"+84377522800","email":"biendongcar@gmail.com","address":[{"@type":"PostalAddress","streetAddress":"26 Đàm Thuận Huy, Phú Thọ Hòa","addressLocality":"TP. Hồ Chí Minh","addressCountry":"VN"},{"@type":"PostalAddress","streetAddress":"770 Kha Vạn Cân, Linh Đông","addressLocality":"TP. Hồ Chí Minh","addressCountry":"VN"}],"contactPoint":[{"@type":"ContactPoint","telephone":"+84918090590","contactType":"customer service","availableLanguage":["Vietnamese","English","Chinese","Korean","Japanese"]}],"description":"Dịch vụ thuê xe du lịch có tài xế, xe hợp đồng, đưa đón sân bay và xe đi tỉnh từ TP. Hồ Chí Minh.","areaServed":["Thành phố Hồ Chí Minh","Vũng Tàu","Phan Thiết","Đà Lạt","Nha Trang","Cần Thơ"],"serviceType":["Thuê xe du lịch","Thuê xe có tài xế","Xe hợp đồng","Đưa đón sân bay"]}
- </script>
+ <script type="application/ld+json" id="company-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://biendongcar-del.github.io/bien-dong-car-website/#organization",
+      "name": "BIỂN ĐÔNG CAR TRAVEL",
+      "alternateName": "BIEN DONG CAR TRAVEL",
+      "legalName": "CÔNG TY TNHH BIỂN XANH EXPRESS",
+      "taxID": "0319416073",
+      "url": "https://biendongcar-del.github.io/bien-dong-car-website/",
+      "logo": "https://biendongcar-del.github.io/bien-dong-car-website/assets/logo-bien-dong-car-travel-487c1785.jpeg",
+      "telephone": "+84377522800",
+      "email": "biendongcar@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Căn Officetel số C-10, tầng 12A, dự án Luxcity, 528 Huỳnh Tấn Phát, Phường Phú Thuận",
+        "addressLocality": "Thành phố Hồ Chí Minh",
+        "addressCountry": "VN"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+84377522800",
+          "contactType": "reservations",
+          "availableLanguage": [
+            "Vietnamese",
+            "English",
+            "Chinese",
+            "Korean"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+84918090590",
+          "contactType": "customer service",
+          "availableLanguage": [
+            "Vietnamese",
+            "English",
+            "Chinese",
+            "Korean"
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://biendongcar-del.github.io/bien-dong-car-website/#chauffeur-service",
+      "name": "BIỂN ĐÔNG CAR TRAVEL",
+      "description": "Dịch vụ thuê xe du lịch có tài xế, xe hợp đồng, đưa đón sân bay và xe đi tỉnh từ TP. Hồ Chí Minh.",
+      "provider": {
+        "@id": "https://biendongcar-del.github.io/bien-dong-car-website/#organization"
+      },
+      "areaServed": [
+        "Thành phố Hồ Chí Minh",
+        "Vũng Tàu",
+        "Phan Thiết",
+        "Đà Lạt",
+        "Nha Trang",
+        "Cần Thơ"
+      ],
+      "serviceType": [
+        "Thuê xe du lịch",
+        "Thuê xe có tài xế",
+        "Xe hợp đồng",
+        "Đưa đón sân bay"
+      ]
+    }
+  ]
+}
+</script>
 
 
 <style>
@@ -254,7 +323,17 @@
  .floatbar a{padding:12px 14px !important;font-size:13px !important}
  }
 </style>
-<style>.vehicle-book-link,.contact-channel{display:block}.contact-channel{color:inherit;text-decoration:none}.vehicle-book-link:focus-visible,.contact-channel:focus-visible{outline:3px solid #d9b75d;outline-offset:2px}</style></head>
+<style>.vehicle-book-link,.contact-channel{display:block}.contact-channel{color:inherit;text-decoration:none}.vehicle-book-link:focus-visible,.contact-channel:focus-visible{outline:3px solid #d9b75d;outline-offset:2px}</style><style id="company-footer-style">
+.company-footer{padding:32px 0;color:#bcbcbc;text-align:left;line-height:1.65;overflow-wrap:anywhere}
+.company-footer .company-footer-inner{width:min(1100px,92%);margin:0 auto}
+.company-footer .company-footer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px;padding-top:18px;border-top:1px solid rgba(128,128,128,.35)}
+.company-footer strong,.company-footer h3,.company-footer a{color:#e4c46b}
+.company-footer h3{font-size:1rem;margin:0 0 8px}
+.company-footer p{margin:6px 0}
+.company-footer .company-footer-copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.35);font-size:.85rem}
+@media(max-width:700px){.company-footer{padding-bottom:115px}.company-footer .company-footer-grid{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
 <body>
  <div class="top"><div class="wrap"><span>DỊCH VỤ XE DU LỊCH & XE HỢP ĐỒNG CAO CẤP</span><span>Đặt xe: <a href="tel:0377522800">0377 522 800</a> · Chuyên viên tư vấn: <a href="tel:0918090590">0918 090 590</a></span></div></div>
  <header><div class="wrap nav">
@@ -372,8 +451,8 @@
  <div class="contact-card"><h3>Thông tin đặt xe</h3>
  <div class="contact-line">Hotline đặt xe: <a href="tel:0377522800">0377 522 800</a></div>
  <div class="contact-line">Chuyên viên tư vấn: <a href="tel:0918090590">0918 090 590</a></div>
- <div class="contact-line">Địa chỉ 1: 26 Đàm Thuận Huy, Phú Thọ Hòa, TP. HCM</div>
- <div class="contact-line">Địa chỉ 2: 770 Kha Vạn Cân, Linh Đông, TP. HCM</div>
+ <div class="contact-line">Trụ sở đăng ký: Căn Officetel C-10, tầng 12A, Luxcity, 528 Huỳnh Tấn Phát, Phường Phú Thuận, TP. HCM</div>
+ <div class="contact-line">Bãi đậu xe của công ty: 770 Kha Vạn Cân, Thủ Đức, TP. HCM</div>
  <div class="contact-line">Zalo: <a href="https://zalo.me/0377522800" target="_blank" rel="noopener">Nhắn tin qua Zalo</a></div>
  <div class="contact-line">WhatsApp: <a href="https://wa.me/84377522800" target="_blank" rel="noopener">Chat WhatsApp</a></div>
  <div class="contact-line">Email: <a href="mailto:biendongcar@gmail.com">biendongcar@gmail.com</a></div>
@@ -403,10 +482,12 @@
  <form id="mobileQuickForm" novalidate><input id="mobileOrigin" placeholder="Điểm đón (ví dụ: TP. Hồ Chí Minh)" required><input id="mobileDestination" placeholder="Điểm đến (ví dụ: Đà Lạt)" required><select id="mobileVehicle" required><option value="">Chọn loại xe</option><option>Xe 4–5 chỗ</option><option>Xe 7 chỗ</option><option>Kia Sedona</option><option>Kia Carnival</option><option>Limousine 9–12 chỗ</option><option>Xe 16 chỗ</option><option>Xe 29 chỗ</option><option>Xe 45 chỗ</option></select><input id="mobileKm" type="number" min="1" max="10000" placeholder="Quãng đường dự kiến (km)"><input id="mobileDate" type="date" required><input id="mobileName" placeholder="Họ và tên (không bắt buộc)"><input id="mobilePhone" type="tel" placeholder="Số điện thoại (không bắt buộc)"><textarea id="mobileNote" placeholder="Số lượng khách, giờ đón hoặc yêu cầu khác"></textarea><button class="btn" type="submit">GỬI BÁO GIÁ NGAY</button></form>
  </div>
  </div>
- <footer class="footer"><div class="wrap"><strong>BIỂN ĐÔNG CAR TRAVEL</strong><p>Dịch vụ thuê xe du lịch có tài xế, xe hợp đồng, đưa đón sân bay và xe đi tỉnh từ TP. Hồ Chí Minh.</p><p>Hotline đặt xe: <a href="tel:0377522800">0377 522 800</a> · Chuyên viên tư vấn: <a href="tel:0918090590">0918 090 590</a></p><p><a href="https://zalo.me/0377522800">Zalo</a> · <a href="https://wa.me/84377522800">WhatsApp</a> · <a href="https://t.me/share/url?url=https%3A%2F%2Fbiendongcar-del.github.io%2Fbien-dong-car-website%2F">Telegram</a></p><p>© 2026 Biển Đông Car Travel. Giá và tình trạng xe được xác nhận theo từng chuyến.</p></div><div class="wrap footer-contact"><strong>BIỂN ĐÔNG CAR TRAVEL</strong> · 26 Đàm Thuận Huy, Phú Thọ Hòa, TP. HCM · 770 Kha Vạn Cân, Linh Đông, TP. HCM · <a href="mailto:biendongcar@gmail.com">biendongcar@gmail.com</a></div>
-
-<div class="wrap" id="company-legal" style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.35);line-height:1.65;overflow-wrap:anywhere"><strong>Thông tin pháp nhân</strong><p>Đơn vị vận hành: CÔNG TY TNHH BIỂN XANH EXPRESS<br>Tên tiếng Anh: BLUE SEA EXPRESS COMPANY LIMITED<br>Mã số doanh nghiệp: 0319416073 · Đăng ký lần đầu: 23/02/2026<br>Trụ sở đăng ký: Căn Officetel số C-10, tầng 12A, dự án Luxcity, 528 Huỳnh Tấn Phát, Phường Phú Thuận, Thành phố Hồ Chí Minh, Việt Nam.<br>Điện thoại đăng ký doanh nghiệp: <a href="tel:0899767272">0899 76 72 72</a><br>Email liên hệ: <a href="mailto:biendongcar@gmail.com">biendongcar@gmail.com</a></p></div>
-</footer>
+ <footer class="footer company-footer"><div class="company-footer-inner">
+<h3>BIỂN ĐÔNG CAR TRAVEL</h3><p>Dịch vụ thuê xe du lịch có tài xế, xe hợp đồng, đưa đón sân bay và xe đi tỉnh từ TP. Hồ Chí Minh.</p>
+<div class="company-footer-grid">
+<section id="company-legal"><h3>Đơn vị vận hành</h3><p><strong>CÔNG TY TNHH BIỂN XANH EXPRESS</strong><br>BLUE SEA EXPRESS COMPANY LIMITED</p><p>Mã số doanh nghiệp: 0319416073<br>Đăng ký lần đầu: 23/02/2026</p><p><strong>Trụ sở đăng ký:</strong><br>Căn Officetel số C-10, tầng 12A, dự án Luxcity, 528 Huỳnh Tấn Phát, Phường Phú Thuận, Thành phố Hồ Chí Minh, Việt Nam.</p><p><strong>Bãi đậu xe của công ty:</strong><br>770 Kha Vạn Cân, Thủ Đức, TP. Hồ Chí Minh, Việt Nam.</p></section>
+<section><h3>Liên hệ đặt xe</h3><p>Hotline đặt xe: <a href="tel:+84377522800">0377 522 800</a><br>Chuyên viên tư vấn: <a href="tel:+84918090590">0918 090 590</a></p><p>Điện thoại đăng ký doanh nghiệp: <a href="tel:+84899767272">0899 76 72 72</a><br>Email liên hệ: <a href="mailto:biendongcar@gmail.com">biendongcar@gmail.com</a></p><p><a href="https://zalo.me/0377522800">Zalo</a> · <a href="https://wa.me/84377522800">WhatsApp</a> · <a href="https://t.me/share/url?url=https%3A%2F%2Fbiendongcar-del.github.io%2Fbien-dong-car-website%2F">Telegram</a></p></section>
+</div><p class="company-footer-copy">© 2026 Biển Đông Car Travel. Giá và tình trạng xe được xác nhận theo từng chuyến.</p></div></footer>
  <div class="floatbar" aria-label="Liên hệ nhanh"><a class="quick-call" href="tel:0377522800">☎ GỌI ĐIỆN</a><a class="quick-book" href="#dat-xe">ĐẶT XE</a></div>
 
 
