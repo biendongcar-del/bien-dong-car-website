@@ -333,6 +333,32 @@
 .company-footer .company-footer-copy{margin-top:22px;padding-top:16px;border-top:1px solid rgba(128,128,128,.35);font-size:.85rem}
 @media(max-width:700px){.company-footer{padding-bottom:115px}.company-footer .company-footer-grid{grid-template-columns:1fr;gap:18px}}
 </style>
+<style id="bdc-premium-gallery-style">
+#bdc-premium-experience{background:#0b0b0b;color:#f7f4ef;padding:clamp(38px,6vw,76px) 0;border-top:1px solid #b9914933;border-bottom:1px solid #b9914933}
+#bdc-premium-experience .bdc-premium-inner{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+#bdc-premium-experience .bdc-premium-head{max-width:760px;margin:0 auto 28px;text-align:center}
+#bdc-premium-experience .bdc-premium-kicker{color:#dfbd78;font-size:.82rem;letter-spacing:.16em;font-weight:700}
+#bdc-premium-experience h2{font-size:clamp(1.7rem,3.3vw,2.7rem);line-height:1.2;color:#f4d393;margin:12px 0}
+#bdc-premium-experience p{color:#d7d1c6;line-height:1.65;margin:0}
+#bdc-premium-experience .bdc-premium-grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#bdc-premium-experience .bdc-premium-card{display:block;position:relative;overflow:hidden;background:#141414;border:1px solid #b9914959;border-radius:14px;text-decoration:none;color:#f8eedc;min-width:0}
+#bdc-premium-experience .bdc-premium-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;transition:transform .25s ease}
+#bdc-premium-experience .bdc-premium-card span{display:flex;align-items:center;min-height:56px;padding:10px 12px;font-size:.93rem;line-height:1.4;color:#f6e5c5}
+#bdc-premium-experience .bdc-premium-card:hover,#bdc-premium-experience .bdc-premium-card:focus-visible{border-color:#edca88}
+#bdc-premium-experience .bdc-premium-card:hover img{transform:scale(1.025)}
+#bdc-premium-experience .bdc-premium-sub{font-size:clamp(1.2rem,2.2vw,1.6rem);color:#f4d393;margin:36px 0 15px}
+#bdc-premium-experience .bdc-premium-interiors{grid-template-columns:repeat(3,minmax(0,1fr))}
+#bdc-premium-experience .bdc-premium-wide{grid-column:span 2}
+#bdc-premium-experience .bdc-premium-wide img{aspect-ratio:8/5}
+#bdc-premium-experience .bdc-premium-interiors .bdc-premium-card:not(.bdc-premium-wide) img{aspect-ratio:4/5}
+#bdc-premium-experience .bdc-premium-seat img{object-fit:contain}
+#bdc-premium-experience .bdc-premium-foot{text-align:center;margin-top:24px}
+#bdc-premium-experience .bdc-premium-note{font-size:.84rem;color:#bdb4a3}
+#bdc-premium-experience .bdc-premium-cta{display:inline-block;background:#e8c47f;color:#171109;border-radius:9px;padding:13px 24px;font-weight:700;margin-top:17px;text-decoration:none}
+#bdc-premium-experience .bdc-premium-cta:hover,#bdc-premium-experience .bdc-premium-cta:focus-visible{background:#f4d393}
+@media(max-width:700px){#bdc-premium-experience .bdc-premium-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#bdc-premium-experience .bdc-premium-card{border-radius:10px}#bdc-premium-experience .bdc-premium-card span{font-size:.82rem;padding:8px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){#bdc-premium-experience .bdc-premium-card img{transition:none}}
+</style>
 </head>
 <body>
  <div class="top"><div class="wrap"><span>DỊCH VỤ XE DU LỊCH & XE HỢP ĐỒNG CAO CẤP</span><span>Đặt xe: <a href="tel:0377522800">0377 522 800</a> · Chuyên viên tư vấn: <a href="tel:0918090590">0918 090 590</a></span></div></div>
@@ -366,7 +392,8 @@
  <article class="card"><div class="tag">03 / DOANH NGHIỆP</div><h3>Xe hợp đồng & công tác</h3><p>Đưa đón nhân viên, chuyên gia, khách hàng, hội nghị, sự kiện và công tác tỉnh.</p></article>
  </div>
  </div></section>
- <section id="doi-xe"><div class="wrap"><div class="section-head"><div class="eyebrow">Đội xe</div><h2>Nhiều lựa chọn chỗ ngồi</h2><p>Liên hệ để xác nhận dòng xe, số chỗ trống và mức giá theo ngày đi.</p></div>
+ <section id="bdc-premium-experience" aria-labelledby="bdc-premium-title"><div class="bdc-premium-inner"><div class="bdc-premium-head"><div class="bdc-premium-kicker">TRẢI NGHIỆM CAO CẤP</div><h2 id="bdc-premium-title">Tận hưởng hành trình theo cách riêng</h2><p>Xe riêng có tài xế cho chuyến nghỉ dưỡng, công tác, đưa đón khách sạn và du lịch gia đình.</p></div><div class="bdc-premium-grid"><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Đưa đón khách sạn"><img src="assets/premium-hotel-transfer.webp" width="1024" height="1280" alt="Đưa đón khách sạn" loading="lazy" decoding="async"><span>Đưa đón khách sạn</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Nghỉ dưỡng ven biển"><img src="assets/premium-resort-transfer.webp" width="1024" height="1280" alt="Nghỉ dưỡng ven biển" loading="lazy" decoding="async"><span>Nghỉ dưỡng ven biển</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Dịch vụ tài xế riêng"><img src="assets/premium-chauffeur-service.webp" width="1024" height="1280" alt="Dịch vụ tài xế riêng" loading="lazy" decoding="async"><span>Dịch vụ tài xế riêng</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Du lịch cùng gia đình"><img src="assets/premium-family-travel.webp" width="1024" height="1280" alt="Du lịch cùng gia đình" loading="lazy" decoding="async"><span>Du lịch cùng gia đình</span></a></div><h3 class="bdc-premium-sub">Không gian nội thất tiện nghi</h3><div class="bdc-premium-grid bdc-premium-interiors"><a class="bdc-premium-card bdc-premium-wide" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Khoang Limousine rộng rãi"><img src="assets/premium-limousine-wide.webp" width="1280" height="854" alt="Khoang Limousine rộng rãi" loading="lazy" decoding="async"><span>Khoang Limousine rộng rãi</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Nội thất Limousine tông kem – nâu"><img src="assets/premium-limousine-cabin.webp" width="1066" height="1280" alt="Nội thất Limousine tông kem – nâu" loading="lazy" decoding="async"><span>Nội thất Limousine tông kem – nâu</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Nội thất Limousine tông đen – cam"><img src="assets/premium-limousine-black-orange.webp" width="1056" height="1280" alt="Nội thất Limousine tông đen – cam" loading="lazy" decoding="async"><span>Nội thất Limousine tông đen – cam</span></a><a class="bdc-premium-card bdc-premium-seat" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Ghế VIP tông kem"><img src="assets/premium-mpv-vip-seats.webp" width="592" height="1280" alt="Ghế VIP tông kem" loading="lazy" decoding="async"><span>Ghế VIP tông kem</span></a><a class="bdc-premium-card" href="#dat-xe" aria-label="Yêu cầu báo giá & đặt xe: Ghế Limousine tông nâu"><img src="assets/premium-limousine-brown.webp" width="960" height="1280" alt="Ghế Limousine tông nâu" loading="lazy" decoding="async"><span>Ghế Limousine tông nâu</span></a></div><div class="bdc-premium-foot"><p class="bdc-premium-note">Hình ảnh minh họa dịch vụ và nội thất tham khảo. Vui lòng xác nhận dòng xe, cấu hình ghế và lịch xe khi đặt.</p><a class="bdc-premium-cta" href="#dat-xe">Yêu cầu báo giá & đặt xe</a></div></div></section>
+<section id="doi-xe"><div class="wrap"><div class="section-head"><div class="eyebrow">Đội xe</div><h2>Nhiều lựa chọn chỗ ngồi</h2><p>Liên hệ để xác nhận dòng xe, số chỗ trống và mức giá theo ngày đi.</p></div>
  
  <div class="vehicle-capacity-note">
  <span>Xe 7 chỗ</span><span>Kia Sedona</span><span>Kia Carnival</span>
