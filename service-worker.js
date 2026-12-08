@@ -1,11 +1,11 @@
-const CACHE_NAME = "bdc-static-v1.0.0";
+const CACHE_NAME = "bdc-static-v1.0.1";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/pwa-icon.svg",
   "./assets/banner-bien-dong-car.jpeg",
-  "./assets/logo-bien-dong-car.jpeg"
+  "./assets/logo-bien-dong-car-travel-487c1785.jpeg"
 ];
 
 self.addEventListener("install", event => {
