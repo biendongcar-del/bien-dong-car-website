@@ -1,0 +1,62 @@
+name: SEO static pages from existing Google Sheet (opt-in)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish generated pages to main (requires opt-in)"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '35 2 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: seo-static-main
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.SEO_V5_AUTO_PUBLISH == 'enabled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      RELEASE: ${{ vars.SEO_V5_AUTO_PUBLISH == 'enabled' && (github.event_name == 'schedule' || inputs.publish == true) }}
+    steps:
+      - name: Check release authorization
+        if: env.RELEASE == 'true'
+        env:
+          PUBLISH_TOKEN: ${{ secrets.SEO_PUBLISH_TOKEN }}
+        run: test -n "$PUBLISH_TOKEN"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ env.RELEASE == 'true' && secrets.SEO_PUBLISH_TOKEN || github.token }}
+          persist-credentials: ${{ env.RELEASE == 'true' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --disable-pip-version-check 'gspread>=6,<7' 'google-cloud-firestore>=2,<3' 'google-auth>=2,<3'
+      - name: Check renderer before any generation
+        run: python -m unittest discover -s scripts -p 'test_seo*.py' -v
+      - name: Read existing sheet and published Firestore articles; build local static pages
+        env:
+          SEO_SYNC_SERVICE_ACCOUNT: ${{ secrets.SEO_SYNC_SERVICE_ACCOUNT }}
+          SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          SEO_SHEET_TAB: Trang tính1
+          SEO_STATIC_BUILD_ALLOWED: "true"
+          SEO_V5_QUALITY_GATE: ${{ vars.SEO_V5_QUALITY_GATE }}
+        run: python scripts/build_seo_static_pages.py
+      - name: Preview changed files without publishing
+        run: git status --short
+      - name: Publish only when explicitly enabled
+        if: env.RELEASE == 'true'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/main"
+          git add -- bai-viet sitemap.xml
+          if git diff --cached --quiet; then
+            echo 'No new eligible articles'
+            exit 0
+          fi
+          git -c user.name='BIEN DONG CAR SEO' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'SEO: publish new validated four-language articles'
+          git push origin HEAD:refs/heads/main
