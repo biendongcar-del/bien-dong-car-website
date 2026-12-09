@@ -18,7 +18,7 @@ LANGS = {"VI":"vi","EN":"en","ZH":"zh-CN","KO":"ko"}
 SAFE = {"h1","h2","h3","p","ul","ol","li","strong","em","b","i","br"}
 BRAND = re.compile(r"BIỂN\s+ĐÔNG\s+CAR\s+TRAVEL|BIEN\s+DONG\s+CAR\s+TRAVEL", re.I)
 PHONE = re.compile(r"(?:0377[\s.-]*522[\s.-]*800|\+84[\s.-]*377[\s.-]*522[\s.-]*800)")
-CATALOG = re.compile(r"const staticArticles = (\[[^\n]+\]);")
+CATALOG = re.compile(r"const staticArticles = (\[[^\n]*\]);")
 IMAGE = "assets/limo-01.jpeg"
 LABELS = {
     "VI": ("Cẩm nang thuê xe", "Hình ảnh xe tham khảo", "Liên hệ đặt xe"),
