@@ -1,0 +1,29 @@
+name: SEO static publication offline tests
+on:
+  pull_request:
+    paths:
+      - 'scripts/build_seo_static_pages.py'
+      - 'scripts/test_seo_static_pages.py'
+      - 'scripts/seo_preflight.py'
+      - '.github/workflows/seo-static-publication.yml'
+      - '.github/workflows/seo-static-tests.yml'
+  push:
+    branches: [seo/finish-existing-v5-20261209]
+    paths:
+      - 'scripts/build_seo_static_pages.py'
+      - 'scripts/test_seo_static_pages.py'
+      - '.github/workflows/seo-static-tests.yml'
+      - '.github/workflows/seo-static-publication.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s scripts -p 'test_seo*.py' -v
+      - run: python -m py_compile scripts/build_seo_static_pages.py scripts/sync_seo_sheet_to_firestore.py
