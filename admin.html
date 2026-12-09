@@ -80,7 +80,6 @@ button:disabled{opacity:.45;cursor:not-allowed}.row{display:grid;grid-template-c
 </section>
 </main>
 <script type="module">
-import { mountGalleryAdmin } from "./assets/gallery-admin.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -96,7 +95,7 @@ const firebaseConfig = {
 };
 const ADMIN_EMAIL = "biendongcar@gmail.com";
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-mountGalleryAdmin({db,auth});
+import("./assets/gallery-admin.js").then(({mountGalleryAdmin})=>mountGalleryAdmin({db,auth})).catch(e=>{document.getElementById("galleryStatus").textContent="Chưa tải được quản lý hình ảnh: "+e.message; for(const el of document.querySelectorAll("#galleryManager button,#galleryManager input,#galleryManager select"))el.disabled=true;});
 const $ = id => document.getElementById(id);
 let currentUser=null, currentDraftId=null;
 const say = t => $("status").textContent=t;
