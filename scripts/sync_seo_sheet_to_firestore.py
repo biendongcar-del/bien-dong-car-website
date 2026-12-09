@@ -135,7 +135,8 @@ def main():
                     continue
                 fields["updatedAt"] = firestore.SERVER_TIMESTAMP
                 if not dry_run:
-                    doc_ref.set(fields, merge=True)
+                    # Fail safely if an admin edited or published this draft since the read.
+                    doc_ref.update(fields, option=client.write_option(last_update_time=existing.update_time))
                 updated += 1
             else:
                 fields.update({
@@ -144,7 +145,8 @@ def main():
                     "createdBy": "seo-sync",
                 })
                 if not dry_run:
-                    doc_ref.set(fields, merge=True)
+                    # Never overwrite an article created concurrently by another run.
+                    doc_ref.create(fields)
                 created += 1
 
     print(f"SEO sync complete: created={created}, updated={updated}, unchanged={unchanged}, skipped={skipped}")
