@@ -1,0 +1,8 @@
+# Gallery manager V1 — draft deployment notes
+
+- Scope: 31 existing shared photo keys on VI/EN/ZH/KO. Replaces the photo wherever its original figure uses that file name. No deletion of static files. New photo slots, ordering and crop UI are not part of V1.
+- Uploads: browser compression to JPEG, maximum 220,000 characters including base64; intended for modest replacement volume. Firestore reads and bandwidth count toward quota; not unlimited. Avoid storing many frequently viewed high-resolution images this way.
+- Drafts: gallery_drafts (admin only). Public: gallery_public and gallery_config/current. One manifest read per homepage; replacement images fetched only near viewport. Fallback to original if network/rules fail. Four captions must be entered before publish.
+- Setup: review and test in a separate Firebase test project first; use the existing project configuration only after approval. Add biendongcar.vn and optionally www.biendongcar.vn to Firebase Authentication Authorized domains. Apply reviewed firestore.rules to the Firebase project; GitHub Pages does not deploy rules automatically. Do not replace unrelated live rules without comparing.
+- Test: non-admin cannot read drafts or write public documents; admin can save draft, refresh, preview, publish and restore. Anonymous visitors can get the public manifest and image only; cannot write. Confirm all 4 language pages, old images, article drafts, booking, and HTTPS. Do not merge or deploy until approved.
+- Existing PRs touching index pages must be reconciled before merge; changing the original filename in another PR changes the managed key. Rebuild catalog for new shared slots.
