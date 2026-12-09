@@ -7,6 +7,8 @@ import os
 import re
 import sys
 import unicodedata
+from pathlib import Path
+from seo_preflight import prepare_rows
 
 import gspread
 from google.cloud import firestore
@@ -58,12 +60,20 @@ def main():
         raise RuntimeError("Missing required SEO columns: " + repr(REQUIRED - set(headers)))
     if len(headers) != len(set(headers)):
         raise RuntimeError("Duplicate sheet headers found")
+    rows = [(n, dict(zip(headers, cells + [""] * max(0, len(headers) - len(cells)))))
+            for n, cells in enumerate(data[1:], start=2)]
+    static_dir = Path(__file__).resolve().parents[1] / "bai-viet"
+    static_slugs = {p.stem for p in static_dir.glob("*.html") if p.name != "index.html"}
+    accepted, rejected = prepare_rows(rows, static_slugs)
+    for number, reason in rejected:
+        print(f"SEO preflight rejected row {number}: {reason}")
+    print(f"SEO preflight: accepted={len(accepted)}, rejected={len(rejected)}, dry_run={dry_run}")
     client = firestore.Client(project=project_id, credentials=creds)
-    created = updated = unchanged = skipped = 0
+    created = updated = unchanged = 0
+    skipped = len(rows) - len(accepted)
     seen = set()
 
-    for rownum, cells in enumerate(data[1:], start=2):
-        row = dict(zip(headers, cells + [""] * max(0, len(headers) - len(cells))))
+    for rownum, row in accepted:
         keyword = row.get("Từ khóa", "").strip()
         if not keyword or row.get("Trạng thái", "").strip() not in READY_STATUSES:
             skipped += 1
@@ -125,7 +135,8 @@ def main():
                     continue
                 fields["updatedAt"] = firestore.SERVER_TIMESTAMP
                 if not dry_run:
-                    doc_ref.set(fields, merge=True)
+                    # Fail safely if an admin edited or published this draft since the read.
+                    doc_ref.update(fields, option=client.write_option(last_update_time=existing.update_time))
                 updated += 1
             else:
                 fields.update({
@@ -134,7 +145,8 @@ def main():
                     "createdBy": "seo-sync",
                 })
                 if not dry_run:
-                    doc_ref.set(fields, merge=True)
+                    # Never overwrite an article created concurrently by another run.
+                    doc_ref.create(fields)
                 created += 1
 
     print(f"SEO sync complete: created={created}, updated={updated}, unchanged={unchanged}, skipped={skipped}")
