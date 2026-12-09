@@ -166,6 +166,7 @@ def build(root, rows, published=(), limit=2, auto_quality_gate=False):
             approved.append((n,{**row,"Trạng thái":"Chờ duyệt"}))
     accepted,rejected=prepare_rows(approved,static_slugs)
     plan=[]
+    planned_files=set()
     for number,row in accepted:
         if len(plan)>=limit:
             break
@@ -188,10 +189,11 @@ def build(root, rows, published=(), limit=2, auto_quality_gate=False):
             rejected.append((number,"near-duplicate existing article"))
             continue
         files=[filename(slug,l) for l in LANGS]
-        if any((directory/f).exists() or BASE+"bai-viet/"+f in urls for f in files):
+        if any(f in planned_files or (directory/f).exists() or BASE+"bai-viet/"+f in urls for f in files):
             rejected.append((number,"existing path or sitemap URL"))
             continue
         plan.append((slug,articles))
+        planned_files.update(files)
         for lang,(title,body,meta,t) in articles.items():
             existing_by_lang[lang].append((shingles(title,lang),shingles(t,lang)))
     # Plan whole language groups before making local writes. Git commit is the release boundary.
