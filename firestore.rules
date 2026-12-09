@@ -15,6 +15,17 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
+    // Public reads only for explicitly published gallery images and manifest.
+    match /gallery_config/current {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+    match /gallery_public/{imageId} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+    // Drafts remain private under the administrator-only fallback below.
+
     // Keep all other Firestore collections private to the administrator.
     match /{document=**} {
       allow read, write: if isAdmin();
