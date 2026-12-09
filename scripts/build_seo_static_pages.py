@@ -136,8 +136,9 @@ def build(root, rows, published=(), limit=2, auto_quality_gate=False):
     catalog=json.loads(match[1])
     sitemap=root/"sitemap.xml"
     original_xml=sitemap.read_text(encoding="utf-8")
-    urls={el.text for el in ET.fromstring(original_xml).findall("{*}url/{*}loc")}
-    if not urls or not (root/IMAGE).is_file():
+    original_urls=[el.text for el in ET.fromstring(original_xml).findall("{*}url/{*}loc")]
+    urls=set(original_urls)
+    if not urls or len(urls)!=len(original_urls) or any(not u or not u.startswith(BASE) for u in urls) or not (root/IMAGE).is_file():
         raise RuntimeError("Existing sitemap or reference photo missing")
     static_slugs={p.stem for p in directory.glob("*.html")}
     existing_by_lang={l:[] for l in LANGS}
@@ -164,6 +165,8 @@ def build(root, rows, published=(), limit=2, auto_quality_gate=False):
         status=str(row.get("Trạng thái","")).strip()
         if status=="Đã duyệt" or (auto_quality_gate and status=="Chờ duyệt"):
             approved.append((n,{**row,"Trạng thái":"Chờ duyệt"}))
+        else:
+            approved.append((n,{**row,"Trạng thái":"Không chọn xuất bản"}))
     accepted,rejected=prepare_rows(approved,static_slugs)
     plan=[]
     planned_files=set()
