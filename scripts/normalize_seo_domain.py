@@ -11,6 +11,18 @@ NEW = "https://biendongcar.vn/"
 def normalize(text):
     return text.replace(OLD, NEW).replace(quote(OLD, safe=""), quote(NEW, safe=""))
 
+PHONE_REPLACEMENTS = {
+    "tel:0377522800": "tel:+84377522800",
+    "tel:0918090590": "tel:+84918090590",
+    "0377 522 800": "+84377522800",
+    "0918 090 590": "+84918090590",
+}
+
+def normalize_phones(text):
+    for old, new in PHONE_REPLACEMENTS.items():
+        text = text.replace(old, new)
+    return text
+
 def main():
     root = Path(__file__).resolve().parents[1]
     tracked = subprocess.check_output(["git", "ls-files", "-z", "--", "*.html"], cwd=root).decode().split("\0")
@@ -26,12 +38,17 @@ def main():
             path += "index.html"
         if path not in paths:
             raise RuntimeError("Sitemap page not tracked: " + path)
-    changed = total = 0
+    changed = total = phone_count = 0
     for name in sorted(paths):
         file = root / name
         raw = file.read_bytes()
         original = raw.decode("utf-8")
         new = normalize(original)
+        if name.startswith("bai-viet/"):
+            phone_count += sum(new.count(old) for old in PHONE_REPLACEMENTS)
+            new = normalize_phones(new)
+            if any(old in new for old in PHONE_REPLACEMENTS):
+                raise RuntimeError("Legacy display phone remains: " + name)
         if OLD in new or quote(OLD, safe="") in new:
             raise RuntimeError("Legacy URL remains: " + name)
         if new != original:
@@ -39,6 +56,7 @@ def main():
             changed += 1
             total += original.count(OLD) + original.count(quote(OLD, safe=""))
     print(f"Validated {len(urls)} sitemap URLs; scanned {len(paths)} HTML files; changed {changed}; replaced {total} URLs.")
+    print(f"Normalized {phone_count} legacy article display/dial numbers; messaging URLs preserved.")
     print("No files removed; sitemap unchanged; no external services contacted.")
 
 if __name__ == "__main__":
