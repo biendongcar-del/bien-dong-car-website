@@ -61,6 +61,13 @@ class StaticTests(unittest.TestCase):
     def test_low_score_blocks(self):
         r=row();r["Điểm chất lượng"]="84"
         self.assertEqual(build(self.root,[(2,r)])["pages"],0)
+    def test_duplicate_in_noneligible_row(self):
+        self.assertEqual(build(self.root,[(2,row()),(3,row(status="Đã đăng"))])["pages"],0)
+    def test_invalid_existing_sitemap_blocks_before_writes(self):
+        self.sitemap.write_text('<urlset><url><loc>'+BASE+'</loc></url><url><loc>'+BASE+'</loc></url></urlset>')
+        with self.assertRaises(RuntimeError):
+            build(self.root,[(2,row())])
+        self.assertEqual(len(list((self.root/"bai-viet").glob("*.html"))),1)
     def test_existing_repository_catalog_read_only(self):
         root=Path(__file__).resolve().parents[1]
         self.assertEqual(build(root,[])["pages"],0)
