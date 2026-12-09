@@ -1,0 +1,48 @@
+name: SEO V5 isolated migration and checks
+on:
+  push:
+    branches: [seo/finish-existing-v5-20261209]
+    paths:
+      - '.github/workflows/seo-v5-isolated-test.yml'
+      - 'scripts/normalize_seo_domain.py'
+      - 'scripts/seo_preflight.py'
+      - 'scripts/test_seo_preflight.py'
+      - 'scripts/sync_seo_sheet_to_firestore.py'
+permissions:
+  contents: write
+concurrency:
+  group: seo-v5-isolated-test
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/seo/finish-existing-v5-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: seo/finish-existing-v5-20261209
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Offline importer validation
+        run: |
+          python -m unittest discover -s scripts -p test_seo_preflight.py -v
+          python -m py_compile scripts/sync_seo_sheet_to_firestore.py scripts/normalize_seo_domain.py
+      - name: Normalize tracked static pages and validate sitemap
+        run: |
+          python scripts/normalize_seo_domain.py
+          python scripts/normalize_seo_domain.py
+      - name: Save HTML migration only on the isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/seo/finish-existing-v5-20261209"
+          test "$(git branch --show-current)" = "seo/finish-existing-v5-20261209"
+          git add -u -- '*.html'
+          if git diff --cached --quiet; then
+            echo 'No further HTML changes'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'SEO: normalize legacy domain throughout static HTML'
+          git push origin HEAD:refs/heads/seo/finish-existing-v5-20261209
