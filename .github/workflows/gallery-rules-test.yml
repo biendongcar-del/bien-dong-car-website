@@ -1,0 +1,27 @@
+name: Gallery security test (isolated)
+on:
+  pull_request:
+    paths:
+      - 'firestore.rules'
+      - 'tests/gallery-rules.test.mjs'
+      - 'firebase.gallery-test.json'
+      - '.github/workflows/gallery-rules-test.yml'
+permissions:
+  contents: read
+jobs:
+  firestore-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install emulator dependencies
+        run: npm install --no-save --no-package-lock --ignore-scripts firebase@11 @firebase/rules-unit-testing@4 firebase-tools@14
+      - name: Test rules against local demo emulator only
+        run: npx --no-install firebase emulators:exec --only firestore --project demo-bdc-gallery-test --config firebase.gallery-test.json "node --test tests/gallery-rules.test.mjs"
