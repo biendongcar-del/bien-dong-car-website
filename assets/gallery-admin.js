@@ -2,6 +2,87 @@ import { doc, getDoc, setDoc, runTransaction, serverTimestamp } from "https://ww
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 const catalog = [
   {
+    "key": "premium-hotel-transfer.webp",
+    "captions": {
+      "vi": "Đưa đón khách sạn",
+      "en": "Hotel transfers",
+      "zh": "酒店接送",
+      "ko": "호텔 픽업 및 샌딩"
+    }
+  },
+  {
+    "key": "premium-resort-transfer.webp",
+    "captions": {
+      "vi": "Nghỉ dưỡng ven biển",
+      "en": "Coastal resort holidays",
+      "zh": "海滨度假",
+      "ko": "해변 리조트 여행"
+    }
+  },
+  {
+    "key": "premium-chauffeur-service.webp",
+    "captions": {
+      "vi": "Dịch vụ tài xế riêng",
+      "en": "Private chauffeur service",
+      "zh": "私人司机服务",
+      "ko": "전용 기사 서비스"
+    }
+  },
+  {
+    "key": "premium-family-travel.webp",
+    "captions": {
+      "vi": "Du lịch cùng gia đình",
+      "en": "Family travel",
+      "zh": "家庭旅行",
+      "ko": "가족 여행"
+    }
+  },
+  {
+    "key": "premium-limousine-wide.webp",
+    "captions": {
+      "vi": "Khoang Limousine rộng rãi",
+      "en": "Spacious limousine cabin",
+      "zh": "宽敞的 Limousine 车厢",
+      "ko": "넓은 리무진 실내"
+    }
+  },
+  {
+    "key": "premium-limousine-cabin.webp",
+    "captions": {
+      "vi": "Nội thất Limousine tông kem – nâu",
+      "en": "Cream and tan limousine interior",
+      "zh": "米色与棕色 Limousine 内饰",
+      "ko": "크림·브라운 리무진 실내"
+    }
+  },
+  {
+    "key": "premium-limousine-black-orange.webp",
+    "captions": {
+      "vi": "Nội thất Limousine tông đen – cam",
+      "en": "Black and orange limousine interior",
+      "zh": "黑色与橙色 Limousine 内饰",
+      "ko": "블랙·오렌지 리무진 실내"
+    }
+  },
+  {
+    "key": "premium-mpv-vip-seats.webp",
+    "captions": {
+      "vi": "Ghế VIP tông kem",
+      "en": "Cream VIP seats",
+      "zh": "米色 VIP 座椅",
+      "ko": "크림색 VIP 좌석"
+    }
+  },
+  {
+    "key": "premium-limousine-brown.webp",
+    "captions": {
+      "vi": "Ghế Limousine tông nâu",
+      "en": "Brown limousine seats",
+      "zh": "棕色 Limousine 座椅",
+      "ko": "브라운 리무진 좌석"
+    }
+  },
+  {
     "key": "limo-01.jpeg",
     "captions": {
       "vi": "LIMOUSINE · ĐƯA ĐÓN KHÁCH VIP",
