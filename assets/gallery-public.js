@@ -12,7 +12,7 @@ const db=getFirestore(initializeApp(config,"bdc-gallery-public"));
 const lang=document.documentElement.lang.toLowerCase().slice(0,2);
 const valid=s=>typeof s==="string"&&s.length<=220000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(s);
 const groups=new Map();
-for(const img of document.querySelectorAll("figure img[src]")){
+for(const img of document.querySelectorAll("figure img[src], #bdc-premium-experience .bdc-premium-card img[src]")){
  const src=new URL(img.getAttribute("src"),location.href);
  if(src.origin!==location.origin||!src.pathname.includes("/assets/"))continue;
  const key=src.pathname.split("/").pop();
@@ -38,7 +38,13 @@ async function start(){
     img.removeAttribute("srcset");img.src=data.image;
     const caption=data.captions?.[lang];
     if(typeof caption==="string"&&caption.trim()&&caption.length<=220){
-     img.alt=caption;const el=img.closest("figure")?.querySelector("figcaption");if(el)el.textContent=caption;
+     img.alt=caption;
+     const card=img.closest("#bdc-premium-experience .bdc-premium-card");
+     const el=card?card.querySelector("span"):img.closest("figure")?.querySelector("figcaption");
+     if(el){
+      if(card){const oldLabel=card.getAttribute("aria-label"), oldCaption=el.textContent;if(oldLabel&&oldCaption&&oldLabel.endsWith(oldCaption))card.setAttribute("aria-label",oldLabel.slice(0,-oldCaption.length)+caption);}
+      el.textContent=caption;
+     }
     }
    }
   }catch(e){console.warn("Gallery image unavailable",key,e.code||e.message);}
