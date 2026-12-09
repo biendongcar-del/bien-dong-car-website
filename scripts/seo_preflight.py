@@ -16,9 +16,10 @@ def slug_key(value):
     return re.sub(r"[^a-z0-9]+", "-", value).strip("-")[:110]
 
 def prepare_rows(rows, static_slugs=frozenset()):
+    rows = list(rows)
     ready = [(n, r) for n, r in rows if str(r.get("Trạng thái", "")).strip() == "Chờ duyệt"]
-    counts = Counter(keyword_key(r.get("Từ khóa", "")) for _, r in ready)
-    slug_counts = Counter(slug_key(r.get("Từ khóa", "")) for _, r in ready)
+    counts = Counter(keyword_key(r.get("Từ khóa", "")) for _, r in rows)
+    slug_counts = Counter(slug_key(r.get("Từ khóa", "")) for _, r in rows)
     accepted, rejected = [], []
     for number, row in ready:
         kw = keyword_key(row.get("Từ khóa", ""))
