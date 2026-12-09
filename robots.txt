@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://biendongcar-del.github.io/bien-dong-car-website/sitemap.xml
+Sitemap: https://biendongcar.vn/sitemap.xml
