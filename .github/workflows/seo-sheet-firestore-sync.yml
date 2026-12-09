@@ -2,6 +2,12 @@ name: Sync approved-for-review SEO articles to Firestore drafts
 
 on:
   workflow_dispatch:
+    inputs:
+      import_drafts:
+        description: "Allow writing drafts on main only (never publishes)"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -26,5 +32,5 @@ jobs:
           SEO_SHEET_ID: ${{ secrets.SEO_SHEET_ID }}
           FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
           SEO_SHEET_TAB: Trang tính1
-          SEO_SYNC_DRY_RUN: "false"
+          SEO_SYNC_DRY_RUN: ${{ github.ref != 'refs/heads/main' || !inputs.import_drafts }}
         run: python scripts/sync_seo_sheet_to_firestore.py
