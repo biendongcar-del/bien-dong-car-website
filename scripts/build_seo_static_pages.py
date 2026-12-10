@@ -73,8 +73,16 @@ def validate(row):
         t = " ".join(p.text)
         if p.stack or p.counts["h1"] != 1 or p.counts["h2"]<2 or p.counts["h3"]<1:
             raise ValueError("invalid heading structure "+lang)
-        if not BRAND.search(t) or not PHONE.search(t):
-            raise ValueError("missing brand or hotline "+lang)
+        if not BRAND.search(t):
+            raise ValueError("missing brand "+lang)
+        # V5.1: check both canonical hotlines after safe legacy normalization.
+        if not re.search(r"(?<!\d)\+84377522800(?!\d)", t) or not re.search(r"(?<!\d)\+84918090590(?!\d)", t):
+            raise ValueError("missing canonical hotline "+lang)
+        if lang=="KO" and re.search(r"[\u4e00-\u9fff]", t):
+            raise ValueError("Korean content contains Han characters")
+        if lang=="ZH" and re.search(r"vũng tàu", str(row.get("Từ khóa","")), re.I):
+            if not re.search(r"头顿|頭頓|Vũng\s*Tàu|Vung\s*Tau", t, re.I) and re.search(r"富国|富國|美奈", t):
+                raise ValueError("possible incorrect Vung Tau translation; review required")
         if lang in ("VI","EN") and len(t.split()) < (1000 if lang=="VI" else 600):
             raise ValueError("insufficient words "+lang)
         if lang=="ZH" and len(re.findall(r"[\u4e00-\u9fff]",t))<700:
