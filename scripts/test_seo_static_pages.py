@@ -15,7 +15,7 @@ def row(keyword="Chuyến thử nghiệm riêng", status="Đã duyệt", seed="a
         else:
             body=" ".join(seed+str(i) for i in range(1100))
         d["Tiêu đề "+l]=title
-        d["Nội dung "+l]=f"<h1>{title}</h1><h2>Info</h2><h3>Details</h3><p>{body}</p><h2>Contact</h2><p>BIEN DONG CAR TRAVEL 0377 522 800</p>"
+        d["Nội dung "+l]=f"<h1>{title}</h1><h2>Info</h2><h3>Details</h3><p>{body}</p><h2>Contact</h2><p>BIEN DONG CAR TRAVEL 0377 522 800 · 0918 090 590</p>"
     return d
 
 class StaticTests(unittest.TestCase):
@@ -68,6 +68,28 @@ class StaticTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             build(self.root,[(2,row())])
         self.assertEqual(len(list((self.root/"bai-viet").glob("*.html"))),1)
+    def test_missing_second_hotline_blocks_even_approved(self):
+        r=row()
+        r["Nội dung EN"]=r["Nội dung EN"].replace(" · 0918 090 590","")
+        result=build(self.root,[(2,r)])
+        self.assertEqual(result["pages"],0)
+        self.assertIn("missing canonical hotline EN",result["rejected"][0][1])
+    def test_mixed_han_in_korean_blocks(self):
+        r=row()
+        r["Nội dung KO"] += "<p>中文</p>"
+        result=build(self.root,[(2,r)])
+        self.assertEqual(result["pages"],0)
+        self.assertIn("Han characters",result["rejected"][0][1])
+    def test_wrong_vung_tau_translation_blocks(self):
+        r=row("Thuê xe Vũng Tàu")
+        r["Nội dung ZH"] += "<p>富国</p>"
+        result=build(self.root,[(2,r)])
+        self.assertEqual(result["pages"],0)
+        self.assertIn("Vung Tau translation",result["rejected"][0][1])
+    def test_correct_vung_tau_translation_allowed(self):
+        r=row("Thuê xe Vũng Tàu")
+        r["Nội dung ZH"] += "<p>头顿</p>"
+        self.assertEqual(build(self.root,[(2,r)])["pages"],4)
     def test_existing_repository_catalog_read_only(self):
         root=Path(__file__).resolve().parents[1]
         self.assertEqual(build(root,[])["pages"],0)
