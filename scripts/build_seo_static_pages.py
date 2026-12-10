@@ -171,7 +171,16 @@ def build(root, rows, published=(), limit=2, auto_quality_gate=False):
     approved=[]
     for n,row in rows:
         status=str(row.get("Trạng thái","")).strip()
-        if status=="Đã duyệt" or (auto_quality_gate and status=="Chờ duyệt"):
+        # V5.1 writes the quality-gate result as “Đạt kiểm duyệt”.
+        # Accept it only when the numeric score is at least 85; preserve
+        # the existing strict path for manually approved rows.
+        raw_score=row.get("Điểm chất lượng", row.get("diem", 0))
+        try:
+            score=float(str(raw_score).replace(",",".")) 
+        except (TypeError, ValueError):
+            score=0
+        v51_approved=status=="Đạt kiểm duyệt" and score>=85
+        if status=="Đã duyệt" or v51_approved or (auto_quality_gate and status=="Chờ duyệt"):
             approved.append((n,{**row,"Trạng thái":"Chờ duyệt"}))
         else:
             approved.append((n,{**row,"Trạng thái":"Không chọn xuất bản"}))
