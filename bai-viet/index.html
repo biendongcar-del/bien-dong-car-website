@@ -130,12 +130,20 @@
         el.textContent = value || "";
         return el;
       };
+      function normalizeLegacySiteUrl(value) {
+  return String(value ?? "").replace(/https?:\/\/biendongcar-del\.github\.io\/bien-dong-car-website(?:\/|(?=[?#\s]|$))/gi, "https://biendongcar.vn/");
+}
+      function normalizeLegacyArticleText(value) {
+  return normalizeLegacySiteUrl(value)
+    .replace(/BIỂN\s+ĐÔNG\s+CAR(?!\s+TRAVEL)/gi,"BIỂN ĐÔNG CAR TRAVEL")
+    .replace(/BIEN\s+DONG\s+CAR(?!\s+TRAVEL)/gi,"BIEN DONG CAR TRAVEL");
+}
       function sanitizeArticleContent(html) {
         const parsed = new DOMParser().parseFromString(String(html), "text/html");
         const allowed = new Set(["P","H2","H3","UL","OL","LI","STRONG","B","EM","I","BR","A","BLOCKQUOTE"]);
         const discarded = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","TEMPLATE","FORM","INPUT","BUTTON"]);
         function copyNode(node) {
-          if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.nodeValue || "");
+          if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(normalizeLegacyArticleText(node.nodeValue || ""));
           if (node.nodeType !== Node.ELEMENT_NODE) return document.createDocumentFragment();
           const tag = node.tagName;
           if (discarded.has(tag)) return document.createDocumentFragment();
@@ -146,7 +154,7 @@
           }
           const clean = document.createElement(tag.toLowerCase());
           if (tag === "A") {
-            const href = (node.getAttribute("href") || "").trim();
+            const href = normalizeLegacySiteUrl((node.getAttribute("href") || "").trim());
             if (href.startsWith("#")) clean.setAttribute("href", href);
             else {
               try {
@@ -185,8 +193,8 @@
         items.forEach(x => {
           const card = make("article", "article");
           const meta = make("div", "meta", langName[x.lang || "vi"] || "Bài viết");
-          const h = make("h2", "", x.title || "Bài viết BIỂN ĐÔNG CAR TRAVEL");
-          const p = make("p", "", x.meta || x.description || "");
+          const h = make("h2", "", normalizeLegacyArticleText(x.title || "Bài viết BIỂN ĐÔNG CAR TRAVEL"));
+          const p = make("p", "", normalizeLegacyArticleText(x.meta || x.description || ""));
           const a = make("a", "read", L[4]+" →");
           a.href = x.href || ("?lang="+encodeURIComponent(x.lang || uiLang)+"&id=" + encodeURIComponent(x.id));
           a.setAttribute("aria-label", L[4]+" " + (x.title || ""));
@@ -209,8 +217,8 @@
               status.textContent = "Không tìm thấy bài viết.";
               return;
             }
-            document.title = (item.seoTitle || item.title || "Bài viết") + " | BIỂN ĐÔNG CAR TRAVEL";
-            const heading = make("h1","",item.title || "Bài viết BIỂN ĐÔNG CAR TRAVEL");
+            document.title = normalizeLegacyArticleText(item.seoTitle || item.title || "Bài viết") + " | BIỂN ĐÔNG CAR TRAVEL";
+            const heading = make("h1","",normalizeLegacyArticleText(item.title || "Bài viết BIỂN ĐÔNG CAR TRAVEL"));
             const body = make("div","article-body");
             body.style.whiteSpace = "pre-wrap";
             body.style.overflowWrap = "anywhere";
