@@ -1547,7 +1547,7 @@ footer{padding:35px 0;color:#aaa;text-align:center}
 
     <textarea id="details" placeholder="Additional details: number of passengers, luggage, itinerary..."></textarea>
 
-    <button class="btn" type="submit">SEND BOOKING REQUEST VIA WHATSAPP</button>
+    <button class="btn" type="submit">CHOOSE A CONTACT CHANNEL</button>
 
    </form>
 
@@ -1686,13 +1686,14 @@ document.getElementById("bookingForm").addEventListener("submit",function(e){
 
  ].join("\n");
 
- window.location.href="https://wa.me/84377522800?text="+encodeURIComponent(message);
+ window.BDCInternationalChannels.open(message);
 
 });
 
 </script>
 
-<script defer src="../assets/international-booking.js"></script>
+<script defer src="../assets/international-channels.js?v=20261220"></script>
+<script defer src="../assets/international-booking.js?v=20261220"></script>
 <script defer src="../assets/quote.js"></script>
 <script>
 (() => {

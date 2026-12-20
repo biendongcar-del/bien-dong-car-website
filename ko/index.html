@@ -1270,7 +1270,7 @@ white-space:nowrap!important;
 </select>
 <label>추가 요청 사항</label>
 <textarea id="details" rows="3" placeholder="인원, 일정 및 기타 요청 사항"></textarea>
-<button class="btn" type="submit">WhatsApp으로 견적 요청</button>
+<button class="btn" type="submit">문의 채널 선택</button>
 </form>
 </div>
 <p>예약 전화: <a href="tel:+84377522800">+84377522800</a></p>
@@ -1299,10 +1299,11 @@ e.preventDefault();
 const ids=["name","phone","pickup","destination","date","vehicle","details"];
 const labels=["성함","연락처","출발 장소","도착 장소","여행 날짜","차량 종류","추가 요청"];
 const message=ids.map((id,i)=>labels[i]+": "+document.getElementById(id).value).join("\n");
-window.open("https://wa.me/84377522800?text="+encodeURIComponent(message),"_blank");
+window.BDCInternationalChannels.open(message);
 });
 </script>
-<script defer src="../assets/international-booking.js"></script>
+<script defer src="../assets/international-channels.js?v=20261220"></script>
+<script defer src="../assets/international-booking.js?v=20261220"></script>
 <script defer src="../assets/quote.js"></script>
 <script>
 (() => {
