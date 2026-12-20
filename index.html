@@ -193,6 +193,7 @@
 @media(max-width:600px){#allRoutesList{grid-template-columns:1fr}.brand-banner img{width:100%;height:auto;object-fit:contain}.footer-contact{padding-bottom:10px}}
 
 
+.bdc-date-label{display:block;color:#ddd;font-size:13px;min-width:0}.bdc-date-label input{display:block;width:100%;min-width:0;box-sizing:border-box}input[type="date"]{min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;color-scheme:dark}input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}.channel-modal{z-index:1000001}
 </style>
  <script type="application/ld+json" id="company-schema">
 {
@@ -501,7 +502,7 @@
  <input id="customerName" name="name" placeholder="Họ và tên" required>
  <input id="customerPhone" name="phone" placeholder="Số điện thoại / WhatsApp" required>
  <input id="route" name="route" placeholder="Tuyến đường (ví dụ: Sài Gòn – Đà Lạt)" required>
- <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><input id="travelDate" name="date" type="date" aria-label="Ngày đi"><select id="vehicle" name="vehicle"><option value="">Chọn loại xe</option><option>4–7 chỗ</option><option>Sedona / Carnival</option><option>Limousine 9–12 chỗ</option><option>16 chỗ</option><option>29 chỗ</option><option>45 chỗ</option></select></div>
+ <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px"><label class="bdc-date-label">Ngày đi<input id="travelDate" name="date" type="date" aria-label="Ngày đi"></label><select id="vehicle" name="vehicle"><option value="">Chọn loại xe</option><option>4–7 chỗ</option><option>Sedona / Carnival</option><option>Limousine 9–12 chỗ</option><option>16 chỗ</option><option>29 chỗ</option><option>45 chỗ</option></select></div>
  <textarea id="note" name="note" placeholder="Số lượng khách, giờ đón, hành trình hoặc yêu cầu khác"></textarea>
  <button class="btn" type="submit">CHỌN KÊNH GỬI YÊU CẦU</button>
  </form>
@@ -517,7 +518,7 @@
  </main>
 <div class="quick-modal" id="quickModal" role="dialog" aria-modal="true" aria-labelledby="quickModalTitle">
  <div class="quick-modal-box"><button class="quick-modal-close" type="button" onclick="closeQuickModal()" aria-label="Đóng">×</button><h3 id="quickModalTitle">BÁO GIÁ / ĐẶT XE NHANH</h3>
- <form id="mobileQuickForm" novalidate><input id="mobileOrigin" placeholder="Điểm đón (ví dụ: TP. Hồ Chí Minh)" required><input id="mobileDestination" placeholder="Điểm đến (ví dụ: Đà Lạt)" required><select id="mobileVehicle" required><option value="">Chọn loại xe</option><option>Xe 4–5 chỗ</option><option>Xe 7 chỗ</option><option>Kia Sedona</option><option>Kia Carnival</option><option>Limousine 9–12 chỗ</option><option>Xe 16 chỗ</option><option>Xe 29 chỗ</option><option>Xe 45 chỗ</option></select><input id="mobileKm" type="number" min="1" max="10000" placeholder="Quãng đường dự kiến (km)"><input id="mobileDate" type="date" required><input id="mobileName" placeholder="Họ và tên (không bắt buộc)"><input id="mobilePhone" type="tel" placeholder="Số điện thoại (không bắt buộc)"><textarea id="mobileNote" placeholder="Số lượng khách, giờ đón hoặc yêu cầu khác"></textarea><button class="btn" type="submit">GỬI BÁO GIÁ NGAY</button></form>
+ <form id="mobileQuickForm" novalidate><input id="mobileOrigin" placeholder="Điểm đón (ví dụ: TP. Hồ Chí Minh)" required><input id="mobileDestination" placeholder="Điểm đến (ví dụ: Đà Lạt)" required><select id="mobileVehicle" required><option value="">Chọn loại xe</option><option>Xe 4–5 chỗ</option><option>Xe 7 chỗ</option><option>Kia Sedona</option><option>Kia Carnival</option><option>Limousine 9–12 chỗ</option><option>Xe 16 chỗ</option><option>Xe 29 chỗ</option><option>Xe 45 chỗ</option></select><input id="mobileKm" type="number" min="1" max="10000" placeholder="Quãng đường dự kiến (km)"><label class="bdc-date-label">Ngày đi<input id="mobileDate" type="date" required></label><input id="mobileName" placeholder="Họ và tên (không bắt buộc)"><input id="mobilePhone" type="tel" placeholder="Số điện thoại (không bắt buộc)"><textarea id="mobileNote" placeholder="Số lượng khách, giờ đón hoặc yêu cầu khác"></textarea><button class="btn" type="submit">GỬI BÁO GIÁ NGAY</button></form>
  </div>
  </div>
  <footer class="footer company-footer"><div class="company-footer-inner">
@@ -533,7 +534,7 @@
  <div class="channel-box">
  <button class="channel-close" type="button" onclick="closeChannelModal()" aria-label="Đóng">×</button>
  <h3 id="channelTitle">Gửi yêu cầu BIỂN ĐÔNG CAR TRAVEL</h3>
- <p id="channelIntro">Chọn kênh anh/chị muốn dùng. Mọi yêu cầu báo giá, đặt xe theo giờ, theo km hoặc đặt xe thông thường đều dùng chung nội dung này. Chọn kênh muốn gửi; Zalo và WeChat cần dán nội dung đã sao chép.</p>
+ <p id="channelIntro">Chọn kênh anh/chị muốn dùng. Mọi yêu cầu báo giá, đặt xe theo giờ, theo km hoặc đặt xe thông thường đều dùng chung nội dung này. Chọn kênh muốn gửi; Zalo, Telegram và WeChat cần dán nội dung đã sao chép.</p>
  <div class="channel-options">
  <button class="channel-btn whatsapp" type="button" onclick="sendToChannel('whatsapp')">WhatsApp</button>
  <button class="channel-btn zalo" type="button" onclick="sendToChannel('zalo')">Zalo</button>
@@ -541,7 +542,7 @@
  <button class="channel-btn wechat" type="button" onclick="sendToChannel('wechat')">WeChat</button>
  </div>
  <div class="channel-qr" id="wechatQr"><p>Đã chuẩn bị nội dung yêu cầu. Quét mã WeChat để kết nối với Biển Đông Car Travel, sau đó dán nội dung đã sao chép vào khung chat.</p><a href="https://u.wechat.com/kCtgQT3G2aFWtF9Zrek8BtU?s=2"><img src="assets/wechat-qr-biendongcar.png" alt="Mã QR WeChat Biển Đông Car Travel"></a></div>
- <p class="channel-help" id="channelHelp">WhatsApp và Telegram hỗ trợ mở nội dung đã điền sẵn. Với Zalo và WeChat, website sẽ sao chép nội dung để anh/chị dán vào cuộc trò chuyện.</p>
+ <p class="channel-help" id="channelHelp">WhatsApp hỗ trợ mở nội dung soạn sẵn. Với Zalo, Telegram và WeChat, anh/chị sao chép và dán nội dung vào cuộc trò chuyện.</p>
  <button class="mini-btn" type="button" onclick="copyRequestMessage()">SAO CHÉP NỘI DUNG YÊU CẦU</button>
  </div>
  </div>
@@ -556,10 +557,20 @@
 
 
  let pendingRequestMessage='';
- function openChannelModal(message){pendingRequestMessage=message;document.getElementById('wechatQr').style.display='none';document.getElementById('channelHelp').textContent='Chọn một kênh để gửi yêu cầu đặt xe. WhatsApp và Telegram mở nội dung soạn sẵn; Zalo và WeChat cần dán nội dung đã sao chép.';document.getElementById('channelModal').classList.add('open');} window.openChannelModal=openChannelModal;
+ function openChannelModal(message){pendingRequestMessage=message;document.getElementById('wechatQr').style.display='none';document.getElementById('channelHelp').textContent='Chọn một kênh để gửi yêu cầu đặt xe. WhatsApp mở nội dung soạn sẵn; Zalo, Telegram và WeChat cần sao chép và dán nội dung vào chat.';document.getElementById('channelModal').classList.add('open');} window.openChannelModal=openChannelModal;
  function closeChannelModal(){document.getElementById('channelModal').classList.remove('open');}
- async function copyRequestMessage(){try{await navigator.clipboard.writeText(pendingRequestMessage);document.getElementById('channelHelp').textContent='Đã sao chép nội dung. Anh/chị có thể dán vào cuộc trò chuyện.';}catch(e){window.prompt('Sao chép nội dung yêu cầu bên dưới:',pendingRequestMessage);}}
- async function sendToChannel(channel){const text=pendingRequestMessage;const encoded=encodeURIComponent(text);if(channel==='whatsapp'){window.location.href='https://wa.me/84377522800?text='+encoded;return;}if(channel==='telegram'){window.location.href='https://t.me/share/url?url='+encodeURIComponent('https://biendongcar.vn/')+'&text='+encoded;return;}if(channel==='zalo'){window.open('https://zalo.me/0377522800','_blank');await copyRequestMessage();document.getElementById('channelHelp').textContent='Đã sao chép nội dung yêu cầu. Zalo đã được mở; anh/chị vào chat BIỂN ĐÔNG CAR TRAVEL và dán nội dung để gửi.';return;}if(channel==='wechat'){await copyRequestMessage();document.getElementById('wechatQr').style.display='block';document.getElementById('channelHelp').textContent='Đã sao chép nội dung yêu cầu. Quét mã QR WeChat bên dưới để mở liên hệ, sau đó dán nội dung vào chat.';document.getElementById('wechatQr').scrollIntoView({behavior:'smooth',block:'nearest'});}}
+ async function copyRequestMessage(){try{await navigator.clipboard.writeText(pendingRequestMessage);document.getElementById('channelHelp').textContent='Đã sao chép nội dung. Anh/chị có thể dán vào cuộc trò chuyện.';return true;}catch(e){window.prompt('Sao chép nội dung yêu cầu bên dưới:',pendingRequestMessage);return false;}}
+ async function sendToChannel(channel){
+ const encoded=encodeURIComponent(pendingRequestMessage);
+ if(channel==='whatsapp'){window.location.href='https://wa.me/84377522800?text='+encoded;return;}
+ if(!['zalo','telegram','wechat'].includes(channel))return;
+ const copied=await copyRequestMessage();
+ const help=document.getElementById('channelHelp');
+ help.textContent=copied?'Đã sao chép. Mở liên hệ bên dưới và dán nội dung vào chat.':'Hãy sao chép thủ công nội dung yêu cầu rồi mở liên hệ bên dưới.';
+ if(channel==='wechat'){document.getElementById('wechatQr').style.display='block';return;}
+ document.getElementById('wechatQr').style.display='none';
+ const link=document.createElement('a');link.href=channel==='zalo'?'https://zalo.me/0377522800':'https://t.me/BienDongCarTravel_Bot';link.target='_blank';link.rel='noopener';link.textContent=channel==='zalo'?'Mở Zalo':'Mở Telegram';link.style.cssText='display:block;color:#f2d98c;text-decoration:underline;margin-top:8px';help.appendChild(link);
+ }
  function vehicleName(code){return ({'7':'Xe 7 chỗ',sedona:'Kia Sedona',carnival:'Kia Carnival','16':'Xe 16 chỗ',limo:'Limousine'})[code]||code||'Chưa chọn';}
  function sendCalc(type){const v=id=>document.getElementById(id)?.value||'';let msg='YÊU CẦU BÁO GIÁ / ĐẶT XE – BIỂN ĐÔNG CAR TRAVEL';if(type==='hour'){const d=hourly[v('hourVehicle')],h=Number(v('hourCount'));if(!d){msg+='\nHình thức: Thuê xe theo giờ\nLoại xe: '+vehicleName(v('hourVehicle'))+'\nGiá: Liên hệ báo giá trực tiếp vì chưa có đơn giá theo giờ được xác nhận.';openChannelModal(msg);return;}msg+=`\nHình thức: Thuê xe theo giờ\nHọ tên: ${v('hourCustomerName')||'Chưa cung cấp'}\nĐiện thoại: ${v('hourCustomerPhone')||'Chưa cung cấp'}\nLoại xe: ${vehicleName(v('hourVehicle'))}\nSố giờ: ${h}\nGiá dự kiến: ${document.getElementById('hourTotal').textContent}\nĐịnh mức: ${d.km} km; phụ phí vượt: ${fmt(d.kmExtra)}/km; phụ thu giờ vượt: ${fmt(d.extra)}/giờ.`}else{const km=Number(v('mapDistance'))||Number(v('kmCount'))||0;msg+=`\nHình thức: Thuê xe theo kilomet\nHọ tên: ${v('kmCustomerName')||'Chưa cung cấp'}\nĐiện thoại: ${v('kmCustomerPhone')||'Chưa cung cấp'}\nĐiểm đón: ${v('mapOrigin')||'Chưa cung cấp'}\nĐiểm đến: ${v('mapDestination')||'Chưa cung cấp'}\nLoại xe: ${vehicleName(v('kmVehicle'))}\nQuãng đường dự kiến: ${km?km+' km':'Chưa cung cấp'}\nBáo giá trên website: ${document.getElementById('kmTotal').textContent}\nGhi chú: ${km>1000?'Trên 1.000 km – cần nhân viên báo giá riêng.':'Giá tham khảo theo bảng mốc Excel, cần xác nhận.'}`}openChannelModal(msg)}
 
@@ -879,7 +890,8 @@ window.BDC_OFFICIAL_ROUTE_DATA=SOURCE;
  forms.forEach(form=>{
  form.noValidate=true;
  form.addEventListener('submit',function(e){
- const fields=Array.from(form.querySelectorAll('[required]'));
+  e.preventDefault();
+  const fields=Array.from(form.querySelectorAll('[required]'));
  const bad=fields.find(el=>!String(el.value||'').trim()||!el.checkValidity());
  let note=form.querySelector('.bdc-inline-validation');
  if(!note){note=document.createElement('p');note.className='bdc-inline-validation';note.setAttribute('role','alert');note.style.cssText='color:#ffd36e;font-weight:700;margin:8px 0;padding:10px 12px;border:1px solid #a77d2e;border-radius:8px;background:#211a0c;';form.appendChild(note);}
@@ -960,14 +972,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   box.style.cssText='grid-column:1/-1;margin:10px 0;padding:14px 16px;border:1px solid #c9a64b;border-radius:12px;background:#17130b;color:#f6d77b;';
   box.innerHTML='<small style="display:block;color:#ddd">GIÁ DỰ KIẾN TRƯỚC KHI ĐẶT</small><strong style="display:block;font-size:24px;margin:5px 0">Chọn tuyến và loại xe</strong><span style="display:block;color:#ddd;font-size:12px">Giá tham khảo; nhân viên xác nhận tình trạng xe và chi phí phát sinh.</span>';
   const submit=form.querySelector('button[type="submit"]');
-  if(submit)form.insertBefore(box,submit.parentElement||submit);else form.appendChild(box);
+  if(submit){let anchor=submit;while(anchor.parentElement!==form)anchor=anchor.parentElement;form.insertBefore(box,anchor);}else form.appendChild(box);
   return box;
  }
  function show(box,label,detail){if(!box)return;const strong=box.querySelector('strong'),small=box.querySelector('span');if(strong)strong.textContent=label;if(small)small.textContent=detail||'Giá tham khảo; nhân viên xác nhận tình trạng xe và chi phí phát sinh.';}
  // Route booking: choose an exact entry from the 100-route catalog, vehicle and fare type.
  const rf=$('routeBookingForm');
  if(rf){
-  const routeSelect=document.createElement('select');routeSelect.id='bdcRouteChoice';routeSelect.required=true;
+  const routeSelect=document.createElement('select');routeSelect.id='bdcRouteChoice';routeSelect.required=false;
   const routePlaceholder=document.createElement('option');routePlaceholder.value='';routePlaceholder.textContent='-- Chọn tuyến trong danh mục 1.000 tuyến --';routeSelect.appendChild(routePlaceholder);
   routes.forEach(r=>{const option=document.createElement('option');option.value=String(r.name||'');option.textContent=String(r.name||'');routeSelect.appendChild(option);});
   const routeLabel=document.createElement('label');routeLabel.textContent='Chọn tuyến có sẵn (để tính giá)';routeLabel.appendChild(routeSelect);
@@ -977,17 +989,18 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   const fareLabel=document.createElement('label');fareLabel.textContent='Chiều đi';fareLabel.appendChild(fare);
   routeLabel.insertAdjacentElement('afterend',fareLabel);
   const box=addPriceBox(rf,'bdcRoutePricePreview');
-  const update=()=>{
-   const route=findRoute(routeSelect.value);const v=$('rbVehicle')?.value||'';const round=fare.value==='round';
+  const update=(syncAddresses=false)=>{
+    const route=findRoute(routeSelect.value);const v=$('rbVehicle')?.value||'';const round=fare.value==='round';
    const kind=$('rbType')?.value||'Liên tỉnh';
-   routeSelect.required=(kind==='Liên tỉnh'||kind==='Thuê xe theo yêu cầu');
+   // A catalogue match is optional; manually entered addresses remain valid.
    const q=(kind==='Liên tỉnh'||kind==='Thuê xe theo yêu cầu')?quoteFor(route,v,round):{value:null,label:'Liên hệ báo giá'};
    const detail=kind==='Đưa đón sân bay'?'Dịch vụ sân bay chưa có bảng giá cố định theo điểm đón/trả trong danh mục; nhân viên sẽ báo giá theo chuyến.':kind==='City Tour'?'City Tour cần chọn chương trình và thời lượng; chưa có đơn giá đầy đủ cho mọi loại xe trong danh mục.':(route?(route.note||'Giá tham khảo theo danh mục tuyến; cần xác nhận lại trước khi chốt xe.'):'Chọn tuyến trong danh mục, loại xe và một chiều/khứ hồi để xem giá.');
    show(box,q.label,detail);
-   if(route){const parts=route.name.split(/\s*[–—-]\s*/);if($('rbPickup'))$('rbPickup').value=parts[0]||'';if($('rbDestination'))$('rbDestination').value=parts.slice(1).join(' – ')||'';}
+   if(route&&syncAddresses){const parts=route.name.split(/\s*[–—-]\s*/);if($('rbPickup'))$('rbPickup').value=parts[0]||'';if($('rbDestination'))$('rbDestination').value=parts.slice(1).join(' – ')||'';}
    return {route,q,round};
   };
-  [routeSelect,fare,$('rbVehicle'),$('rbType')].filter(Boolean).forEach(el=>el.addEventListener('change',update));
+  routeSelect.addEventListener('change',()=>update(true));
+   [fare,$('rbVehicle'),$('rbType')].filter(Boolean).forEach(el=>el.addEventListener('change',()=>update()));
   update();
   rf.addEventListener('submit',function(e){
    const x=update();
@@ -1047,7 +1060,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   };
   [ids.origin,ids.destination,ids.vehicle,ids.km].forEach(id=>$(id)?.addEventListener('input',update));
   [ids.origin,ids.destination,ids.vehicle,ids.km].forEach(id=>$(id)?.addEventListener('change',update));
-  f.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();const price=update();const message=['YÊU CẦU BÁO GIÁ / ĐẶT XE – BIỂN ĐÔNG CAR TRAVEL','Hình thức: '+(ids.kind||'Đặt xe theo yêu cầu'),'Điểm đón: '+($(ids.origin)?.value||''),'Điểm đến: '+($(ids.destination)?.value||''),'Loại xe: '+($(ids.vehicle)?.value||''),'Quãng đường dự kiến: '+($(ids.km)?.value||'Chưa cung cấp')+' km','Ngày đi: '+($(ids.date?$(ids.date).value:'' )||'Chưa xác định'),'Họ tên: '+($(ids.name)?.value||'Chưa cung cấp'),'Điện thoại: '+($(ids.phone)?.value||'Chưa cung cấp'),'Giá dự kiến: '+price,'Ghi chú: '+($(ids.note)?.value||'Không có')].join('\n');window.openChannelModal(message);},true);
+  f.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation();const price=update();const message=['YÊU CẦU BÁO GIÁ / ĐẶT XE – BIỂN ĐÔNG CAR TRAVEL','Hình thức: '+(ids.kind||'Đặt xe theo yêu cầu'),'Điểm đón: '+($(ids.origin)?.value||''),'Điểm đến: '+($(ids.destination)?.value||''),'Loại xe: '+($(ids.vehicle)?.value||''),'Quãng đường dự kiến: '+($(ids.km)?.value||'Chưa cung cấp')+' km','Ngày đi: '+($(ids.date)?.value||'Chưa xác định'),'Họ tên: '+($(ids.name)?.value||'Chưa cung cấp'),'Điện thoại: '+($(ids.phone)?.value||'Chưa cung cấp'),'Giá dự kiến: '+price,'Ghi chú: '+($(ids.note)?.value||'Không có')].join('\n');if(formId==='mobileQuickForm')closeQuickModal();window.openChannelModal(message);},true);
   update();
  }
  bindQuick('mobileQuickForm',{origin:'mobileOrigin',destination:'mobileDestination',vehicle:'mobileVehicle',km:'mobileKm',date:'mobileDate',name:'mobileName',phone:'mobilePhone',note:'mobileNote',kind:'Đặt xe nhanh trên điện thoại'});
